@@ -1,0 +1,18 @@
+language: en-US
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+  path_instructions:
+    - path: "lib/**/*.dart"
+      instructions: |
+        This is a Flutter Android AI app (Yaad) calling Gemini.
+        - Every AI call must go through AiToolkit or CostMeter + RecentCallsLog.
+        - Flag any log of a prompt, an answer, note text, or raw exception message.
+        - Flag amounts or dates shown on screen that come from model output instead of SQLite (NoteRecord).
+        - Every change to user data must go through an Allow confirmation dialog.
+        - Debug screens (Exam, Attack lab, Costs, AI health) must stay gated behind kDebugMode.
+    - path: "test/**/*.dart"
+      instructions: |
+        Tests must not call the network or a real Gemini model.
+        Prefer fakes over mocks.
